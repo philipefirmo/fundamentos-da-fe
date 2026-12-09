@@ -1,6 +1,6 @@
-# Fundamentos da Fé
+# Uma Breve Palavra
 
-Prévia editorial em português para publicar artigos sobre a fé cristã e oferecer ebooks gratuitos. O nome, os artigos e o ebook desta versão são provisórios.
+Prévia editorial para o projeto de Guilherme Martins. A marca, os temas e os artigos publicados têm como origem o site atual, [umabrevepalavra.com](https://umabrevepalavra.com/). Esta versão é estática e pode ser hospedada no GitHub Pages.
 
 ## Rodar localmente
 
@@ -8,10 +8,10 @@ Prévia editorial em português para publicar artigos sobre a fé cristã e ofer
 python3 -m http.server 3000
 ```
 
-Abra http://localhost:3000. O site é estático e não precisa de instalação de dependências.
+Abra http://localhost:3000. O site não exige instalação de dependências.
 
 ## Atualizar o conteúdo
 
-Edite `conteudo.js` para publicar um artigo. Insira o mais recente no início da lista, com identificador único, tema, título, resumo, tempo de leitura e parágrafos. O primeiro artigo aparece em destaque e os três seguintes aparecem na página inicial. O arquivo de artigos e os filtros são atualizados a partir da mesma lista.
+Em `conteudo.js`, insira o artigo mais recente no início da lista com identificador único, tema, título, resumo e data no formato `AAAA-MM-DD`. O primeiro artigo fica em destaque e a lista também alimenta a página de artigos e os filtros. Informe `url` quando o artigo estiver no WordPress ou `paragrafos` para publicar o texto na própria prévia. Os links de contato e das seções apontam para o WordPress atual.
 
-O ebook de demonstração está em `assets/primeiros-fundamentos.pdf`. O nome, a descrição e o link da biblioteca são editados em `site.js`. As atualizações nesta versão são feitas nos arquivos do projeto.
+O ebook de demonstração fica em `assets/primeiros-fundamentos.pdf`. Atualize o título, a descrição e o link da biblioteca em `site.js` quando houver um ebook definitivo.
