@@ -5,7 +5,6 @@ const params = new URLSearchParams(location.search);
 const pagina = params.get("pagina") || "inicio";
 const secao = secoes.find(item => item.id === params.get("tema"));
 const principal = document.querySelector("main");
-const destaque = artigos[0];
 const formatoData = new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "UTC" });
 
 const linkTema = id => `./?pagina=artigos&tema=${id}`;
@@ -42,26 +41,31 @@ function render(titulo, html) {
 switch (pagina) {
   case "inicio":
     render("", `
-      <section class="intro">
-        <p class="eyebrow"><span></span> Uma publicação sobre a fé cristã <span></span></p>
-        <h1>${nome}</h1>
-        <p class="intro-description">Devocionais, artigos de teologia e ebooks gratuitos para amadurecer na fé.</p>
-      </section>
-      ${topicos}
       <section class="hero" aria-labelledby="hero-titulo">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> Em destaque</p>
-          <h2 id="hero-titulo">${destaque.titulo}</h2>
-          <p>${destaque.resumo}</p>
-          <a class="button" href="${linkArtigo(destaque)}">Ler artigo <span aria-hidden="true">↗</span></a>
+          <h1 id="hero-titulo">Aqui Você Encontrará Uma Breve Palavra</h1>
+          <p>Reflexões profundas que transformam sua fé diariamente.</p>
+          <a class="button" href="#recentes">Comece já</a>
         </div>
-        <div class="hero-image" role="img" aria-label="Bíblia aberta diante de uma janela de capela"></div>
+      </section>
+      <section class="mission" aria-labelledby="missao">
+        <img src="assets/nossa-missao.jpg" width="584" height="438" alt="Fotografia em preto e branco de uma sala" loading="lazy">
+        <div class="mission-copy">
+          <h2 id="missao">Nossa missão</h2>
+          <p>Compartilhar a Palavra de Deus com clareza e profundidade para transformar vidas jovens.</p>
+          <a class="button" href="./?pagina=sobre">Saiba mais</a>
+        </div>
       </section>
       <section class="latest" aria-labelledby="recentes">
         <div class="section-heading"><h2 id="recentes">Últimos artigos</h2><a class="text-link" href="./?pagina=artigos">Ver todos <span aria-hidden="true">↗</span></a></div>
         <div class="cards">${artigos.slice(0, 3).map(card).join("")}</div>
       </section>
-      <section class="home-ebook" aria-label="Ebook em destaque">${ebook}</section>`);
+      <section class="home-ebook" aria-label="Ebook em destaque">${ebook}</section>
+      <section class="contact" aria-labelledby="conversar">
+        <h2 id="conversar">Vamos conversar</h2>
+        <p>Tem dúvidas ou quer compartilhar algo?</p>
+        <a class="button" href="https://umabrevepalavra.com/contato/">Contato</a>
+      </section>`);
     break;
   case "artigos": {
     const titulo = secao?.nome || "Artigos";
@@ -103,7 +107,9 @@ switch (pagina) {
 
 const navAtiva = pagina === "artigo" ? "artigos" : pagina;
 document.querySelectorAll(".main-nav a").forEach(link => {
-  if (new URL(link.href).searchParams.get("pagina") === navAtiva) {
+  const url = new URL(link.href);
+  const destino = url.searchParams.get("pagina") || "inicio";
+  if (url.origin === location.origin && destino === navAtiva && url.searchParams.get("tema") === params.get("tema")) {
     link.setAttribute("aria-current", "page");
   }
 });
